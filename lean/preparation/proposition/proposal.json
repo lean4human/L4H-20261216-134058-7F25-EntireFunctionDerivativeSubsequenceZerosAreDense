@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here transcendental entire means holomorphic on all of $\\mathbb{C}$ and nonpolynomial. Derivative orders are nonnegative integers, with $f^{(0)}=f$.",
+      "id": "en-entire-nonpolynomial",
+      "lean_fragment": "∃ f : ℂ → ℂ,\n  Differentiable ℂ f ∧\n  (¬ ∃ p : Polynomial ℂ, ∀ z : ℂ, p.eval z = f z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a transcendental entire function $f:\\mathbb{C}\\to\\mathbb{C}$ such that for every strictly increasing infinite sequence $n_1<n_2<\\cdots$ of derivative orders, the set\n$$\n\\bigcup_{k\\ge 1}\\{z\\in\\mathbb{C}: f^{(n_k)}(z)=0\\}\n$$\nis dense in $\\mathbb{C}$?",
+      "id": "en-subsequence-density",
+      "lean_fragment": "∀ s : ℕ → ℕ, StrictMono s →\n    Dense {z : ℂ | ∃ k : ℕ, iteratedDeriv (s k) f z = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every $z_0\\in\\mathbb{C}$ and $r>0$ there is a threshold $N=N(z_0,r)\\in\\mathbb{N}$ such that each derivative $f^{(n)}$ with $n\\ge N$ has at least one zero in the open disk $|z-z_0|<r$.",
+      "id": "en-disk-equivalence",
+      "lean_fragment": "∀ s : ℕ → ℕ, StrictMono s →\n    Dense {z : ℂ | ∃ k : ℕ, iteratedDeriv (s k) f z = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "超越整函数指在整个 $\\mathbb{C}$ 上全纯且并非多项式的函数。导数阶数取非负整数，约定 $f^{(0)}=f$。",
+      "id": "zh-entire-nonpolynomial",
+      "lean_fragment": "∃ f : ℂ → ℂ,\n  Differentiable ℂ f ∧\n  (¬ ∃ p : Polynomial ℂ, ∀ z : ℂ, p.eval z = f z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在一个超越整函数 $f:\\mathbb{C}\\to\\mathbb{C}$，使得对任意严格递增的无限导数阶数序列 $n_1<n_2<\\cdots$，零点并集\n$$\n\\bigcup_{k\\ge 1}\\{z\\in\\mathbb{C}: f^{(n_k)}(z)=0\\}\n$$\n在 $\\mathbb{C}$ 中稠密？",
+      "id": "zh-subsequence-density",
+      "lean_fragment": "∀ s : ℕ → ℕ, StrictMono s →\n    Dense {z : ℂ | ∃ k : ℕ, iteratedDeriv (s k) f z = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，对每个 $z_0\\in\\mathbb{C}$ 和 $r>0$，都存在阈值 $N=N(z_0,r)\\in\\mathbb{N}$，使得对每个 $n\\ge N$，导数 $f^{(n)}$ 在开圆盘 $|z-z_0|<r$ 内至少有一个零点。",
+      "id": "zh-disk-equivalence",
+      "lean_fragment": "∀ s : ℕ → ℕ, StrictMono s →\n    Dense {z : ℂ | ∃ k : ℕ, iteratedDeriv (s k) f z = 0}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-36e533a2adf555764c78b619bbf91d2a2c5b487a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target records the existence of one nonpolynomial entire function whose derivative-zero union is dense along every strictly increasing sequence. The manuscript gives the equivalent disk condition and the sources for the statement and its solution.",
+      "credit": "Paul Erdős posed the question in 1956 and reported earlier affirmative solutions to both questions in 1982. Eric Hou gives a complete written proof of the transcendental formulation in arXiv:2607.20816v1, Theorem 1.2 and Section 3, and publishes a corresponding Lean development.",
+      "motivation": "Every polynomial has identically zero derivatives above its degree. The transcendental interpretation asks whether one entire function still has dense derivative-zero unions along every infinite increasing sequence once that automatic solution is excluded.",
+      "statement": "Does there exist a transcendental entire function $f:\\mathbb{C}\\to\\mathbb{C}$ such that for every strictly increasing infinite sequence $n_1<n_2<\\cdots$ of derivative orders, the set\n$$\n\\bigcup_{k\\ge 1}\\{z\\in\\mathbb{C}: f^{(n_k)}(z)=0\\}\n$$\nis dense in $\\mathbb{C}$?\n\nEquivalently, for every $z_0\\in\\mathbb{C}$ and $r>0$ there is a threshold $N=N(z_0,r)\\in\\mathbb{N}$ such that each derivative $f^{(n)}$ with $n\\ge N$ has at least one zero in the open disk $|z-z_0|<r$.",
+      "title": "Dense zeros of derivative subsequences of an entire function (Erdős Problem 906)"
+    },
+    "zh": {
+      "contribution": "冻结目标用单个非多项式整函数量化所有严格递增的导数阶数序列。题面陈述了等价的开圆盘条件，并保留原题和后续解答的出处。",
+      "credit": "Paul Erdős 于 1956 年提出此问，1982 年记载同篇两问已有肯定解。Eric Hou 在 arXiv:2607.20816v1 定理 1.2 及第 3 节给出超越整函数版本的完整书面证明，并公开了相应的 Lean 形式化。",
+      "motivation": "多项式在超过次数后各阶导数恒为零，因而自动满足稠密性。取非多项式解释后，问题是能否用同一个整函数，使任意无限递增导数阶数序列的零点并集都稠密。",
+      "statement": "是否存在一个超越整函数 $f:\\mathbb{C}\\to\\mathbb{C}$，使得对任意严格递增的无限导数阶数序列 $n_1<n_2<\\cdots$，零点并集\n$$\n\\bigcup_{k\\ge 1}\\{z\\in\\mathbb{C}: f^{(n_k)}(z)=0\\}\n$$\n在 $\\mathbb{C}$ 中稠密？\n\n等价地，对每个 $z_0\\in\\mathbb{C}$ 和 $r>0$，都存在阈值 $N=N(z_0,r)\\in\\mathbb{N}$，使得对每个 $n\\ge N$，导数 $f^{(n)}$ 在开圆盘 $|z-z_0|<r$ 内至少有一个零点。",
+      "title": "整函数导数子序列零点的稠密性（埃尔德什问题 906）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-134058-7F25-EntireFunctionDerivativeSubsequenceZerosAreDense",
+  "review_scope": {
+    "boundary_cases": "n > n₀ 与 n ≥ N 只差阈值重编号。k 从一开始和 Lean 从零开始只改变索引。允许零阶导数时，删去该首项的尾序列仍适用。正半径圆盘可包含原点。",
+    "correspondence": {
+      "conclusion": "The union of the zero sets for the chosen derivative orders is dense in the complex plane. Equivalently, each open disk has an order threshold after which every derivative has a zero somewhere in that disk.",
+      "correspondence": "Unboundedness of a strictly increasing sequence gives the density implication from eventual disk hits. Conversely, enumerate the infinitely many orders missing a fixed disk to obtain a sequence whose zero-set union misses that disk. Open disks form a basis for the complex topology.",
+      "definitions": "An entire function is holomorphic on the whole complex plane. The target uses complex differentiability at every point and excludes pointwise agreement with any complex polynomial. The zeroth iterated derivative is the original function.",
+      "hypotheses": "The witness is a single nonpolynomial entire function. A sequence of derivative orders is an arbitrary strictly increasing map from the natural numbers to the natural numbers. A disk has an arbitrary complex centre and positive real radius.",
+      "reviewer": "site-review-YkldaOwQPbMEbYp1bcPMeRjqW5jywZbkUqPDRlPwqmg",
+      "scope": "The 1956 wording says entire. The frozen proposition adopts the intended nonpolynomial interpretation identified by Bloom’s index and Hou’s paper. Hou’s theorem also gives a growth bound for its witness. Printed p. 216 question 2 and printed p. 217 English question 1 ask the separate prescribed-set problem.",
+      "source_statement": "Erdős’s 1956 printed p. 216, question 1, asks whether one entire function has dense derivative-zero unions along all infinite increasing sequences. It gives the eventual disk condition immediately afterward. The English summary repeats the density question as question 2 on printed p. 217."
+    },
+    "dependencies": "语义核对依据复可微、复多项式评价、迭代导数及拓扑稠密的标准含义。定理依据 Hou v1 第 2 至 3 节及引理 1.1。固定公开 Lean 声明作为引文出处。",
+    "domains": "函数定义域和值域均为 ℂ，导数阶数和序号均为自然数。临界变量是正实半径、任意复圆心以及依赖开圆盘的自然数阈值。多项式系数取 ℂ。",
+    "nonvacuity": "任一多项式的足够高阶导数恒为零。非多项式条件保留了有实质内容的读法。Hou 通过独立无原子的有界系数构造一个全局见证。",
+    "preparer": "site-publication-36e533a2adf555764c78b619bbf91d2a2c5b487a",
+    "reviewer": "site-review-YkldaOwQPbMEbYp1bcPMeRjqW5jywZbkUqPDRlPwqmg",
+    "source_sha256": "79aee89fa6def45b0ab811afd090487bc756424828fcee71dade247cdbccff6b",
+    "target_digest": "8859c8a42f791c24eb47e7707394e246360118709218854e00d6976fa4ca6a7c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 216, question 1 and its disk reformulation. Printed p. 217, English summary, question 2.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in 1956 and reported an earlier affirmative solution in 1982 without identifying a proof of this item. Eric Hou supplied a complete bounded random series proof of the transcendental version in arXiv:2607.20816v1, Theorem 1.2, and a public Lean formalization.",
+    "revision": "36e533a2adf555764c78b619bbf91d2a2c5b487a",
+    "sha256": "79aee89fa6def45b0ab811afd090487bc756424828fcee71dade247cdbccff6b"
+  },
+  "source_digest": "79aee89fa6def45b0ab811afd090487bc756424828fcee71dade247cdbccff6b",
+  "sources": {
+    "README.md": {
+      "sha256": "79aee89fa6def45b0ab811afd090487bc756424828fcee71dade247cdbccff6b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ f : ℂ → ℂ,\n  Differentiable ℂ f ∧\n  (¬ ∃ p : Polynomial ℂ, ∀ z : ℂ, p.eval z = f z) ∧\n  ∀ s : ℕ → ℕ, StrictMono s →\n    Dense {z : ℂ | ∃ k : ℕ, iteratedDeriv (s k) f z = 0}\n\n)\n",
+    "state": "preparing",
+    "target_digest": "8859c8a42f791c24eb47e7707394e246360118709218854e00d6976fa4ca6a7c"
+  },
+  "target_id": "proposition"
+}
