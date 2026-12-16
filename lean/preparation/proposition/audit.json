@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero and constant functions are polynomials and are excluded. Order zero is permitted and denotes the original function. Adding or deleting that initial order cannot affect the universal subsequence property.",
+      "clause": "en-entire-nonpolynomial",
+      "conclusion": "The witness supplies the later universal density assertion for the same function. The two predicates on the witness are joined conjunctively in the frozen target.",
+      "definitions": "Differentiable ℂ f is global complex differentiability of a map from ℂ to ℂ. For such maps it is equivalent to being entire. Polynomial evaluation is on the same complex plane.",
+      "dependencies": "The comparison uses standard complex differentiability and pointwise polynomial evaluation. Hou’s non-atomic coefficient law gives a single witness with all Taylor coefficients nonzero.",
+      "hypotheses": "The witness must be both entire and nonpolynomial. The 1956 printed question says entire, and the nonpolynomial hypothesis implements the documented intended interpretation.",
+      "nonvacuity": "For every polynomial all derivatives of sufficiently high order vanish identically. Any strictly increasing sequence reaches those orders, so polynomials would answer the literal wording trivially.",
+      "quantifiers": "The existential quantifier chooses one function before the universal sequence quantifier. Nonpolynomiality excludes every complex polynomial by denying global pointwise equality.",
+      "scope_and_credit": "The question is attributed to Erdős in 1956. The explicit transcendental interpretation is corroborated by Bloom’s E906 note and Hou’s definition following Theorem 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The display labels its first term k = 1 and Lean indexes from zero. Relabelling the indices preserves the selected orders. A sequence containing derivative order zero can be tailed to positive orders.",
+      "clause": "en-subsequence-density",
+      "conclusion": "For every such sequence the union of the zero sets of its selected derivatives is dense in the complex plane. The conclusion concerns the union over the indices of the chosen sequence.",
+      "definitions": "Membership in the displayed union means that some indexed derivative vanishes at the point. The set-builder in Lean expresses this with an existential index. Dense means meeting every nonempty open set.",
+      "dependencies": "The comparison uses the standard complex topology, natural-number strict monotonicity and iterated complex differentiation. The argument from eventual disk hits follows Hou’s Lemma 1.1.",
+      "hypotheses": "A strictly increasing map from the natural numbers gives precisely an infinite increasing sequence of derivative orders and is unbounded. The entire and nonpolynomial hypotheses bind the same f.",
+      "nonvacuity": "Infinite strictly increasing sequences exist, including the identity and increasing enumerations of infinite bad-order sets. Restricting the claim to a single sequence would omit those possible bad-order witnesses.",
+      "quantifiers": "The witness is fixed before all strictly increasing s. For a fixed s and each nonempty open subset of the plane there are a point in the subset and an index k for which the derivative vanishes.",
+      "scope_and_credit": "The conclusion matches Erdős’s printed p. 216 question 1 and printed p. 217 English question 2. Hou’s Theorem 1.2 gives an affirmative answer for the nonpolynomial witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Erdős writes n > n₀. Taking N = n₀ + 1 gives the inclusive form, and a threshold of zero can be increased before converting back. Disks containing the origin are included by the basis argument.",
+      "clause": "en-disk-equivalence",
+      "conclusion": "The eventual disk property and the frozen dense-union condition imply each other. A sequence is unbounded in one direction, and an increasing enumeration of missed orders proves the converse by contradiction.",
+      "definitions": "The disk is defined by strict distance less than the positive radius. The orders whose derivative misses it form the complement of the set of orders that hit the disk.",
+      "dependencies": "Open disks form a basis of the complex plane. Hou’s Section 3 uses a countable family of smaller disks avoiding the origin, with one such disk contained in every nonempty open set.",
+      "hypotheses": "The same entire nonpolynomial function is used across disks and sequences. The disk is nonempty by positive radius. An infinite set of missed orders has an increasing enumeration in the natural numbers.",
+      "nonvacuity": "Positive radius always gives a nonempty disk, and every such disk can test density. A fixed disk missed at infinitely many orders supplies one sequence that defeats density.",
+      "quantifiers": "For each centre and positive radius a threshold may depend on that disk. Every order at or beyond it has some zero in the disk, and the chosen zero may depend on the order.",
+      "scope_and_credit": "Erdős already gives the disk equivalence on printed p. 216. Hou proves the eventual condition in Section 3 and establishes the general open-set equivalence in Lemma 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零函数和常数函数都可由多项式表示，因而被排除。导数阶数从自然数取值，零阶导数就是原函数。",
+      "clause": "zh-entire-nonpolynomial",
+      "conclusion": "两个合取条件限制同一个见证函数，该函数还须满足后续对所有递增序列的稠密性断言。",
+      "definitions": "在复平面每一点复可微等价于在整个复平面全纯。Polynomial.eval 表示在相同复数域逐点评价多项式。",
+      "dependencies": "这里采用全局复可微和复多项式逐点等式的通常含义。Hou 的连续系数分布几乎处处给出所有泰勒系数非零。",
+      "hypotheses": "见证函数须同时是整函数和非多项式。原文只写整函数，题面明确采用文献说明的非多项式解释。",
+      "nonvacuity": "任一多项式超过次数后导数恒为零。每个严格递增序列都取到这样的阶数，所以排除多项式才保留原题的实质。",
+      "quantifiers": "先存在一个复数到复数的函数，再对所有阶数序列量化。非多项式条件排除存在一个在所有复数点都等于该函数的复系数多项式。",
+      "scope_and_credit": "1956 年提问归功于 Erdős。非多项式解释由 Bloom 的 E906 注释及 Hou 在定理 1.2 后的说明支持。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "题面用 k 从一开始给项编号，Lean 从零开始重新编号。允许阶数零并不改变全称性质，因为任一递增序列有正阶数尾部。",
+      "clause": "zh-subsequence-density",
+      "conclusion": "取任意允许的导数阶数序列，其各阶导数的零点集合之并在整个复平面稠密。零点可随序号和开集变化。",
+      "definitions": "零点并集中的元素就是至少被一个所选阶导数消去的点。冻结目标的存在序号表达集合成员条件，Dense 表示与每个非空开集相交。",
+      "dependencies": "对应关系使用自然数递增序列的无界性、复平面通常拓扑和复迭代导数。Hou 引理 1.1 给出所需的量词转换。",
+      "hypotheses": "阶数由自然数到自然数的 StrictMono 函数给出，序列无限且无上界。各个序列均使用同一个非多项式整函数。",
+      "nonvacuity": "恒等序列是一个允许的选择，任一无限的遗漏阶数集也能递增枚举。原题要求照顾所有这些序列。",
+      "quantifiers": "先固定一个函数，再任取严格递增的无限阶数序列。对每个非空开集，存在其中一点及某个序号，使对应阶导数在该点为零。",
+      "scope_and_credit": "稠密性对应原刊第 216 页第 1 问和第 217 页英文摘要第 2 问。Hou 定理 1.2 回答超越整函数版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原刊采用 n > n₀，令 N 为 n₀ 加一即可得到 n ≥ N 的写法。反向可先提高零阈值。圆心为零及包含原点的开盘均适用。",
+      "clause": "zh-disk-equivalence",
+      "conclusion": "递增序列无界，故最终逐阶命中蕴含稠密。反过来，若固定开盘被无穷多个阶数遗漏，枚举这些阶数会使整个零点并集避开该盘。",
+      "definitions": "开圆盘用到圆心的严格距离不等式定义。索引集合由在该盘命中零点的导数阶数组成，其补集是遗漏的阶数。",
+      "dependencies": "开圆盘构成复平面的拓扑基。Hou 第 3 节使用避开原点的可数小圆盘族，每个非空开集仍包含该族的一个圆盘。",
+      "hypotheses": "任意中心都允许，半径必须严格为正。每个开盘非空，若有无穷个遗漏阶数，就可将这些自然数递增枚举。",
+      "nonvacuity": "正半径保证圆盘非空。任一固定圆盘若有无限多遗漏阶数，就能提供一个具体反例序列，故等价表述保留了原题的全部强度。",
+      "quantifiers": "阈值可依赖圆心和正半径。每个达到阈值的导数阶数都须在该盘内有零点，所选的零点可依赖阶数。",
+      "scope_and_credit": "逐阶开盘条件与稠密性等价由 Erdős 在第 216 页提出。Hou 第 3 节证明逐阶条件，引理 1.1 给出开集版本的等价性。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "773b76162f50c022355a022d15cee8d46b90379214431ca48e3352ccae750250",
+  "repository": "lean4human/L4H-20261216-134058-7F25-EntireFunctionDerivativeSubsequenceZerosAreDense",
+  "reviewer_operation": "site-review-YkldaOwQPbMEbYp1bcPMeRjqW5jywZbkUqPDRlPwqmg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 216 页第 1 问及随后的开圆盘条件与第 217 页英文摘要第 2 问覆盖同一命题。原刊第 216 页第 2 问及英文摘要第 1 问另给定每个无有限聚点的 Hₖ，所求是一个函数及一个递增阶数序列，使各对应阶导数的零点集包含 Hₖ。原题按文献支持的超越整函数解释冻结，因为多项式越过次数后的导数恒为零。对每个固定圆盘，遗漏阶数无限就可枚举成反例序列，遗漏阶数有限则任一递增序列最终越过它们。Hou v1 定理 1.2 使用同一个非多项式整函数，第 3 节由 Jensen 等式及可求和的无零概率上界推出每个基圆盘最终逐阶命中，再以可数圆盘族选取一个样本。第 2 节保证样本整且几乎处处非多项式。引理 1.1 给出冻结目标的稠密性结论。定理额外给出同一函数的增长上界。1982 年回顾提供早期肯定解的历史记载，固定公开 Lean 声明提供既有形式化出处。",
+  "source_digest": "79aee89fa6def45b0ab811afd090487bc756424828fcee71dade247cdbccff6b",
+  "target_id": "proposition"
+}
